@@ -1,0 +1,20 @@
+# Private signing material
+.keys/
+*.p12
+*.keystore
+*.jks
+*.pem
+*.key
+.env
+
+# Local SDK, IDE settings and generated files
+.tools/
+.idea/
+.gradle/
+local.properties
+build/
+*.class
+*.apk
+*.idsig
+*.zip
+.DS_Store

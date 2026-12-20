@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380">
+  <title>scannie — a notebook scanner for Android</title>
+  <rect width="1200" height="380" rx="32" fill="#101010"/>
+  <g transform="translate(60 66)">
+    <rect width="112" height="112" rx="31" fill="white"/>
+    <g transform="translate(2 2)">
+      <circle cx="42" cy="44.5" r="4.5"/><circle cx="42" cy="63.5" r="4.5"/>
+      <path d="M56 31Q76 54 56 77" fill="none" stroke="black" stroke-width="6.5" stroke-linecap="round"/>
+    </g>
+  </g>
+  <!-- Rounded single-stroke wordmark -->
+  <g transform="translate(211 93)" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M43 22C33 12 5 12 5 29C5 47 45 37 45 57C45 75 15 77 3 64"/>
+    <path d="M109 23A28 28 0 1 0 109 65"/>
+    <circle cx="155" cy="44" r="28"/><path d="M183 16V72"/>
+    <path d="M206 72V16M206 40C206 10 253 5 253 40V72M276 72V16M276 40C276 10 323 5 323 40V72M347 17V72"/>
+    <circle cx="347" cy="-6" r="7" fill="white" stroke="none"/>
+    <path d="M369 44H421C421 7 369 6 369 44C369 73 397 79 416 66"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="62" y="251" fill="white" font-size="37" font-weight="bold">Your handwriting, page for page.</text>
+    <text x="63" y="304" fill="#bcbcbc" font-size="27">Scan a notebook into a PDF, right on Android.</text>
+  </g>
+  <g fill="none" stroke="#383838" stroke-width="2">
+    <circle cx="960" cy="190" r="170"/><circle cx="960" cy="190" r="150" stroke-dasharray="2 8"/>
+  </g>
+  <g transform="translate(952 193) rotate(-14)">
+    <rect x="-120" y="-120" width="202" height="254" rx="11" fill="#666" stroke="#aaa" stroke-width="2"/>
+    <rect x="-99" y="-122" width="202" height="254" rx="11" fill="#bbb" stroke="#111" stroke-width="3"/>
+  </g>
+  <g transform="translate(962 190) rotate(7)">
+    <rect x="-102" y="-129" width="204" height="258" rx="10" fill="white" stroke="#101010" stroke-width="3"/>
+    <path stroke="#ccc" stroke-width="1.5" d="M-101 -70H101M-101 -45H101M-101 -20H101M-101 5H101M-101 30H101M-101 55H101M-101 80H101M-101 105H101M-74 -128V128"/>
+    <g stroke="#161616" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M-60 -106L-56 -82L-45 -99L-42 -81L-30 -106M-18 -94C-34 -100 -36 -74 -21 -87L-18 -95Q-22 -73 -10 -87L-8 -96Q-7 -65 5 -97M9 -87C28 -92 17 -102 10 -92Q4 -74 26 -86Q26 -92 34 -97C13 -92 47 -82 25 -80" stroke-width="3.2"/>
+      <path d="M-59 -48Q-4 -57 41 -50M-58 -23Q-23 -30 7 -26" stroke-width="3"/>
+      <path d="M-60 48C-32 -58 38 152 75 46"/>
+      <path d="M-60 48H79M-60 12V87" stroke-width="2"/>
+      <path d="M46 99L54 106L77 82"/>
+    </g>
+  </g>
+  <path d="M795 102V62Q795 43 814 43H854M1066 43H1106Q1125 43 1125 62V102M1125 278V318Q1125 337 1106 337H1066M854 337H814Q795 337 795 318V278" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>
+</svg>

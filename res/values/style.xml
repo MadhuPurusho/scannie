@@ -1,0 +1,14 @@
+<resources>
+    <color name="graphite">#101010</color>
+    <style name="App" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/graphite</item>
+        <item name="android:colorAccent">#FAFAFA</item>
+        <item name="android:colorControlActivated">#FAFAFA</item>
+        <item name="android:statusBarColor">@color/graphite</item>
+        <item name="android:navigationBarColor">@color/graphite</item>
+        <item name="android:alertDialogTheme">@style/Prompt</item>
+    </style>
+    <style name="Prompt" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#FFFFFF</item>
+    </style>
+</resources>

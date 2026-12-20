@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="482" viewBox="0 0 1200 482">
+  <title>Capture a page, adjust the four corners, then save or share a PDF</title>
+  <rect width="1200" height="482" rx="30" fill="#efefef"/>
+  <g stroke="#ccc" stroke-width="2"><path d="M400 42V440M800 42V440"/></g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="bold" text-anchor="middle" fill="#141414">
+    <text x="200" y="63">01  Capture</text><text x="600" y="63">02  Check edges</text><text x="1000" y="63">03  Finish</text>
+  </g>
+  <defs>
+    <g id="paper">
+      <rect x="-74" y="-92" width="148" height="184" rx="4" fill="white"/>
+      <path stroke="#ddd" d="M-74 -40H74M-74 -20H74M-74 0H74M-74 20H74M-74 40H74M-74 60H74M-74 80H74M-54 -92V92"/>
+      <g fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-42 -71L-40 -51L-30 -66L-27 -51L-17 -72M-6 -62C-18 -70 -23 -43 -9 -55L-6 -63Q-10 -46 0 -55L1 -64Q3 -40 11 -65M15 -55C31 -61 21 -69 16 -61Q10 -45 31 -55Q30 -60 36 -65C16 -58 48 -55 30 -50" stroke-width="2.6"/>
+        <path d="M-43 -24Q-12 -30 39 -26M-43 -5Q-15 -10 7 -8M-42 41C-13 -34 23 118 54 40"/>
+        <path d="M-42 41H55M-42 13V68" stroke-width="1.6"/>
+      </g>
+    </g>
+    <circle id="pin" r="9" fill="#111" stroke="white" stroke-width="4"/>
+  </defs>
+  <g fill="#151515">
+    <rect x="64" y="97" width="272" height="290" rx="28"/>
+    <rect x="464" y="97" width="272" height="290" rx="28"/>
+    <rect x="864" y="97" width="272" height="290" rx="28"/>
+  </g>
+  <g xmlns:xlink="http://www.w3.org/1999/xlink">
+    <rect x="80" y="112" width="240" height="213" rx="14" fill="#454545"/>
+    <use xlink:href="#paper" transform="translate(200 218) rotate(-6) scale(.92)"/>
+    <path d="M102 160V131H131M269 131H298V160M298 277V306H269M131 306H102V277" stroke="#fff" fill="none" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="200" cy="355" r="21" stroke="white" stroke-width="2"/><circle cx="200" cy="355" r="16" fill="#fff"/>
+    <rect x="480" y="112" width="240" height="213" rx="14" fill="#303030"/>
+    <g transform="translate(600 218) rotate(-6) scale(.92)">
+      <rect x="76" y="-92" width="45" height="184" rx="5" fill="#777"/>
+      <path d="M82 -40H119M82 -20H119M82 0H119M82 20H119M82 40H119M82 60H119" stroke="#555"/>
+      <use xlink:href="#paper"/>
+      <rect x="-74" y="-92" width="148" height="184" fill="none" stroke="#111" stroke-width="4"/>
+      <rect x="-74" y="-92" width="148" height="184" fill="none" stroke="white" stroke-width="2"/>
+      <use xlink:href="#pin" x="-74" y="-92"/><use xlink:href="#pin" x="74" y="-92"/>
+      <use xlink:href="#pin" x="-74" y="92"/><use xlink:href="#pin" x="74" y="92"/>
+    </g>
+    <rect x="928" y="116" width="148" height="184" rx="5" fill="#666" transform="rotate(6 1000 208)"/>
+    <use xlink:href="#paper" transform="translate(992 224)"/>
+  </g>
+  <g fill="white">
+    <rect x="594" y="338" width="126" height="36" rx="18"/>
+    <rect x="996" y="338" width="124" height="36" rx="18"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-size="19" font-weight="bold">
+    <text x="538" y="363" fill="white">Finish</text><text x="657" y="363">Continue</text>
+    <text x="939" y="363" fill="white">Save</text><text x="1058" y="363">Share</text>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" font-size="23" fill="#333">
+    <text x="200" y="439">Frame the whole page.</text>
+    <text x="600" y="439">Keep the fold outside.</text>
+    <text x="1000" y="439">Name your PDF.</text>
+  </g>
+</svg>
