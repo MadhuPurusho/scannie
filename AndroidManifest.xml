@@ -1,11 +1,30 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="org.paperleaf.notes" android:versionCode="5" android:versionName="1.4">
- <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35"/>
- <uses-permission android:name="android.permission.CAMERA"/>
- <uses-feature android:name="android.hardware.camera" android:required="false"/>
- <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
- <application android:label="scannie" android:allowBackup="false" android:icon="@drawable/icon" android:theme="@style/App">
- <provider android:name=".SharedPdf" android:authorities="org.paperleaf.notes.pdf" android:exported="false" android:grantUriPermissions="true"/>
- <activity android:name=".Main" android:exported="true" android:windowSoftInputMode="adjustResize">
- <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
- </activity></application>
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.paperleaf.notes"
+    android:versionCode="5"
+    android:versionName="1.4">
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="35" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+    <application
+        android:label="scannie"
+        android:allowBackup="false"
+        android:icon="@drawable/icon"
+        android:theme="@style/App">
+        <provider
+            android:name=".SharedPdf"
+            android:authorities="org.paperleaf.notes.pdf"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+        <activity
+            android:name=".Main"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
 </manifest>

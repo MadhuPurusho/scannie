@@ -112,6 +112,7 @@ On macOS with Swift installed, run `swift tests/check.swift /path/to/test.pdf` u
 | Area | Source |
 | --- | --- |
 | Camera and capture | [Capture.java](src/Capture.java) |
+| Perspective crop and bitmap processing | [PageImage.java](src/PageImage.java) |
 | Edge detection and filters | [Paper.java](src/Paper.java) |
 | Crop handles and screens | [Frame.java](src/Frame.java) · [Main.java](src/Main.java) |
 | PDF creation and storage | [Pdf.java](src/Pdf.java) · [Library.java](src/Library.java) |

@@ -1,47 +1,112 @@
 package org.paperleaf.notes;
-import java.io.*;
-import java.util.*;
-import java.nio.charset.StandardCharsets;
 
-// Embed each processed JPEG directly to avoid decoding or recompressing it.
-class Pdf {
-    final OutputStream out;
-    final List<Long> offsets=new ArrayList<>();
-    long pos;
-    Pdf(OutputStream out){this.out=out;}
-    void put(String s)throws IOException{
-        byte[] bytes=s.getBytes(StandardCharsets.US_ASCII);
-        out.write(bytes);pos+=bytes.length;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+/** Streams JPEG pages into a PDF without decoding or recompressing them. */
+final class Pdf {
+    private static final float LONG_EDGE_POINTS = 842f;
+    private final OutputStream output;
+    private final List<Long> offsets = new ArrayList<>();
+    private final byte[] buffer = new byte[64 * 1024];
+    private long position;
+
+    Pdf(OutputStream output) {
+        this.output = output;
     }
-    void object(String s)throws IOException{
-        offsets.add(pos);put(offsets.size()+" 0 obj\n"+s);
-    }
-    void write(File[] pages,int[][] sizes)throws IOException{
-        put("%PDF-1.4\n");
-        object("<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
-        object("<< /Type /Pages /Count "+pages.length+" /Kids [");
-        for(int i=0;i<pages.length;i++)put((3+i*3)+" 0 R ");
-        put("] >>\nendobj\n");
-        byte[] buffer=new byte[65536];
-        for(int i=0;i<pages.length;i++){
-            int w=sizes[i][0],h=sizes[i][1],id=3+3*i;
-            if(w<=0||h<=0)throw new IOException();
-            int x=Math.round(842f*w/Math.max(w,h)),y=Math.round(842f*h/Math.max(w,h));
-            object("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+x+" "+y+"] /Resources << /XObject << /Photo "+(id+2)+" 0 R >> >> /Contents "+(id+1)+" 0 R >>\nendobj\n");
-            String cmd="q "+x+" 0 0 "+y+" 0 0 cm /Photo Do Q\n";
-            object("<< /Length "+cmd.length()+" >>\nstream\n"+cmd+"endstream\nendobj\n");
-            object("<< /Type /XObject /Subtype /Image /Width "+w+" /Height "+h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+pages[i].length()+" >>\nstream\n");
-            try(InputStream in=new FileInputStream(pages[i])){
-                int n;
-                while((n=in.read(buffer))!=-1){out.write(buffer,0,n);pos+=n;}
-            }
-            put("\nendstream\nendobj\n");
+
+    void write(File[] pages, int[][] sizes) throws IOException {
+        writePageTree(pages.length);
+        for (int index = 0; index < pages.length; index++) {
+            writePage(index, pages[index], sizes[index][0], sizes[index][1]);
         }
-        long start=pos;
-        int count=offsets.size()+1;
-        put("xref\n0 "+count+"\n0000000000 65535 f \n");
-        for(long offset:offsets)put(String.format(Locale.US,"%010d 00000 n \n",offset));
-        put("trailer\n<< /Size "+count+" /Root 1 0 R >>\nstartxref\n"+start+"\n%%EOF\n");
-        out.flush();
+        writeCrossReference();
+        output.flush();
+    }
+
+    private void writeAscii(String text) throws IOException {
+        byte[] bytes = text.getBytes(StandardCharsets.US_ASCII);
+        output.write(bytes);
+        position += bytes.length;
+    }
+
+    private void startObject(String header) throws IOException {
+        offsets.add(position);
+        writeAscii(offsets.size() + " 0 obj\n" + header);
+    }
+
+    // The catalog and page tree occupy objects 1 and 2. Each page then uses
+    // three consecutive objects for its dictionary, drawing commands and JPEG.
+    private static int pageObjectId(int index) {
+        return 3 + 3 * index;
+    }
+
+    private void writePageTree(int count) throws IOException {
+        writeAscii("%PDF-1.4\n");
+        startObject("<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+        startObject("<< /Type /Pages /Count " + count + " /Kids [");
+        for (int index = 0; index < count; index++) {
+            writeAscii(pageObjectId(index) + " 0 R ");
+        }
+        writeAscii("] >>\nendobj\n");
+    }
+
+    private void writePage(int index, File jpeg, int width, int height) throws IOException {
+        if (width <= 0 || height <= 0) {
+            throw new IOException("Invalid dimensions for page " + (index + 1));
+        }
+
+        int longEdge = Math.max(width, height);
+        int pageWidth = Math.round(LONG_EDGE_POINTS * width / longEdge);
+        int pageHeight = Math.round(LONG_EDGE_POINTS * height / longEdge);
+        int contentId = pageObjectId(index) + 1;
+        int imageId = pageObjectId(index) + 2;
+
+        String bounds = "[0 0 " + pageWidth + " " + pageHeight + "]";
+        String resources = "<< /XObject << /Photo " + imageId + " 0 R >> >>";
+        startObject("<< /Type /Page /Parent 2 0 R /MediaBox " + bounds);
+        writeAscii(" /Resources " + resources + " /Contents " + contentId + " 0 R >>\nendobj\n");
+
+        String drawPhoto = "q " + pageWidth + " 0 0 " + pageHeight + " 0 0 cm /Photo Do Q\n";
+        startObject("<< /Length " + drawPhoto.length() + " >>\nstream\n");
+        writeAscii(drawPhoto + "endstream\nendobj\n");
+        writeImage(jpeg, width, height);
+    }
+
+    private void writeImage(File jpeg, int width, int height) throws IOException {
+        startObject("<< /Type /XObject /Subtype /Image /Width " + width + " /Height " + height);
+        writeAscii(" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode");
+        writeAscii(" /Length " + jpeg.length() + " >>\nstream\n");
+
+        try (InputStream input = new FileInputStream(jpeg)) {
+            int bytesRead;
+            while ((bytesRead = input.read(buffer)) != -1) {
+                output.write(buffer, 0, bytesRead);
+                position += bytesRead;
+            }
+        }
+        writeAscii("\nendstream\nendobj\n");
+    }
+
+    private void writeCrossReference() throws IOException {
+        long start = position;
+        int count = offsets.size() + 1; // PDF reserves entry zero for the free object.
+        writeAscii("xref\n0 " + count + "\n0000000000 65535 f \n");
+        for (long offset : offsets) {
+            writeAscii(String.format(Locale.US, "%010d 00000 n \n", offset));
+        }
+        writeAscii(
+                "trailer\n<< /Size "
+                        + count
+                        + " /Root 1 0 R >>\nstartxref\n"
+                        + start
+                        + "\n%%EOF\n");
     }
 }
